@@ -1,0 +1,41 @@
+"""
+Конфигурационный файл для Raspberry Pi Power Monitor Bot
+Скопируйте этот файл в config.py и заполните своими данными
+"""
+import os
+
+# Telegram Bot Token (получить у @BotFather)
+TELEGRAM_BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN', 'YOUR_BOT_TOKEN_HERE')
+
+# ID администраторов (список ID пользователей, которые могут управлять ботом)
+ADMIN_IDS = [
+    # Добавьте сюда ваш Telegram ID (можно узнать у @userinfobot)
+    # Пример: 123456789
+]
+
+# Настройки мониторинга
+CHECK_INTERVAL = 60  # Интервал проверки в секундах (60 = 1 минута)
+BOOT_TIME_FILE = 'data/last_boot_time.txt'  # Файл для отслеживания времени загрузки
+
+# Настройки базы данных
+DATABASE_PATH = 'data/power_monitor.db'
+
+# Настройки уведомлений
+ENABLE_NOTIFICATIONS = True  # Включить автоматические уведомления
+NOTIFICATION_CHAT_ID = None  # ID чата для уведомлений (можно оставить None для всех)
+
+# Настройки прогнозирования
+FORECAST_HOURS = 24  # На сколько часов вперед делать прогноз
+MIN_DATA_POINTS = 10  # Минимальное количество точек данных для прогноза
+
+# Настройки терминала
+ALLOW_TERMINAL = True  # Разрешить выполнение команд терминала
+MAX_TERMINAL_OUTPUT = 2000  # Максимальная длина вывода команды (символов)
+ALLOWED_TERMINAL_COMMANDS = [
+    'uptime', 'df', 'free', 'ps', 'top', 'htop', 'systemctl',
+    'journalctl', 'cat', 'tail', 'head', 'grep', 'ls', 'pwd'
+]  # Разрешенные команды (можно расширить)
+
+# Создать директорию для данных если не существует
+os.makedirs('data', exist_ok=True)
+
